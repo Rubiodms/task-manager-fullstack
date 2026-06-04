@@ -4,6 +4,8 @@ import { useTasks } from "../hooks/useTasks";
 import TaskForm from "../components/TaskForm";
 import TaskList from "../components/TaskList";
 
+import { useEmail } from "../hooks/useEmail";
+
 export default function TasksPage() {
   const { currentUser, logout } =
     useAuth();
@@ -15,6 +17,8 @@ export default function TasksPage() {
     toggleTaskStatus,
     deleteTask,
   } = useTasks();
+
+  const { sendEmailSummary, isSending } = useEmail();
 
   return (
     <div>
@@ -32,6 +36,15 @@ export default function TasksPage() {
         >
           Cerrar sesión
         </button>
+
+        <button 
+          onClick={() => sendEmailSummary(currentUser?.email || '', tasks)} 
+          disabled={isSending || tasks.length === 0}
+          style={{ backgroundColor: isSending ? '#ccc' : '#4A90E2', color: 'white', padding: '10px', borderRadius: '5px', cursor: 'pointer', marginLeft: '10px' }}
+        >
+          {isSending ? 'Enviando reporte...' : '📧 Enviar resumen por correo'}
+        </button>
+
       </header>
 
       <TaskForm
