@@ -23,7 +23,7 @@ export default function TaskList({
 }: TaskListProps) {
   if (loading) {
     return (
-      <p>
+      <p className="tasks-message">
         Cargando tus tareas...
       </p>
     );
@@ -31,14 +31,14 @@ export default function TaskList({
 
   if (tasks.length === 0) {
     return (
-      <p>
+      <p className="tasks-message">
         No tienes tareas.
       </p>
     );
   }
 
   return (
-    <ul>
+    <div className="task-list">
       {tasks.map((task) => (
         <TaskItem
           key={task.id}
@@ -49,6 +49,6 @@ export default function TaskList({
           deleteTask={deleteTask}
         />
       ))}
-    </ul>
+    </div>
   );
 }

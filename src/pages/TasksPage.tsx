@@ -23,24 +23,25 @@ export default function TasksPage() {
   return (
     <div className="tasks-page">
       <header className="tasks-header">
-        <h1>
+        <h1 className="tasks-title">
           Mis tareas
         </h1>
 
-        <p>
+        <p className="user-email">
           {currentUser?.email}
         </p>
 
         <button
+          className="logout-button"
           onClick={logout}
         >
-          Cerrar sesión
+          Cerrar sesión     
         </button>
 
         <button 
+          className="email-button"
           onClick={() => sendEmailSummary(currentUser?.email || '', tasks)} 
           disabled={isSending || tasks.length === 0}
-          style={{ backgroundColor: isSending ? '#ccc' : '#4A90E2', color: 'white', padding: '10px', borderRadius: '5px', cursor: 'pointer', marginLeft: '10px' }}
         >
           {isSending ? 'Enviando reporte...' : '📧 Enviar resumen por correo'}
         </button>

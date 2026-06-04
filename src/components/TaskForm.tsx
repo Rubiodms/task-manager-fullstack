@@ -31,8 +31,9 @@ export default function TaskForm({
   };
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className="task-form" onSubmit={handleSubmit}>
       <input
+        className="task-input"
         type="text"
         placeholder="Título"
         value={title}
@@ -42,15 +43,16 @@ export default function TaskForm({
       />
 
       <input
+        className="task-input"
         type="text"
-        placeholder="Descripción"
+        placeholder="Descripción de la tarea"
         value={description}
         onChange={(e) =>
           setDescription(e.target.value)
         }
       />
 
-      <button type="submit">
+      <button className="add-task-button" type="submit">
         Agregar tarea
       </button>
     </form>

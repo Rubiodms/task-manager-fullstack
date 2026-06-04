@@ -239,6 +239,22 @@ a {
   gap: 16px;
 }
 
+.tasks-message {
+  background: white;
+
+  padding: 20px;
+
+  border-radius: var(--radius);
+
+  box-shadow: var(--shadow);
+
+  text-align: center;
+
+  color: var(--text-secondary);
+
+  margin-top: 20px;
+}
+
 .task-card {
   background: white;
 
@@ -251,6 +267,11 @@ a {
 
 .task-completed {
   border-left: 6px solid var(--success);
+}
+
+.task-completed .task-title {
+  text-decoration: line-through;
+  opacity: 0.7;
 }
 
 .task-pending {

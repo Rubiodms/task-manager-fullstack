@@ -19,36 +19,46 @@ export default function TaskItem({
   deleteTask,
 }: TaskItemProps) {
   return (
-    <li>
-      <h3>
+    <div
+        className={`task-card ${
+         task.completed
+            ? "task-completed"
+            : "task-pending"
+        }`}
+    >
+      <h3 className="task-title">
         {task.completed
           ? "✅ "
           : "⬜ "}
         {task.title}
       </h3>
 
-      <p>{task.description}</p>
+      <p className="task-description">{task.description}</p>
 
-      <button
-        onClick={() =>
-          toggleTaskStatus(
-            task.id,
-            task.completed
-          )
-        }
-      >
-        {task.completed
-          ? "Marcar pendiente"
-          : "Marcar completada"}
-      </button>
+        <div className="task-actions">
+            <button
+                className="complete-button"
+                onClick={() =>
+                toggleTaskStatus(
+                    task.id,
+                    task.completed
+                )
+                }
+            >
+                {task.completed
+                ? "Marcar pendiente"
+                : "Marcar completada"}
+            </button>
 
-      <button
-        onClick={() =>
-          deleteTask(task.id)
-        }
-      >
-        Eliminar
-      </button>
-    </li>
+            <button
+                className="delete-button"
+                onClick={() =>
+                deleteTask(task.id)
+                }
+            >
+                Eliminar
+            </button>
+        </div>    
+    </div>
   );
 }
