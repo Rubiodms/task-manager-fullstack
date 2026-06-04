@@ -1,0 +1,312 @@
+:root {
+  --primary: #2563eb;
+  --secondary: #7c3aed;
+
+  --success: #16a34a;
+  --danger: #dc2626;
+
+  --background: #f8fafc;
+  --surface: #ffffff;
+
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+
+  --border: #e2e8f0;
+
+  --shadow:
+    0 10px 25px rgba(0, 0, 0, 0.08);
+
+  --radius: 16px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--background);
+  color: var(--text-primary);
+
+  font-family:
+    Inter,
+    system-ui,
+    sans-serif;
+
+  min-height: 100vh;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+}
+
+a {
+  text-decoration: none;
+  color: var(--primary);
+}
+
+.auth-page {
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+
+  background: white;
+
+  padding: 32px;
+
+  border-radius: var(--radius);
+
+  box-shadow: var(--shadow);
+}
+
+.auth-title {
+  text-align: center;
+
+  margin-bottom: 24px;
+
+  color: var(--primary);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px;
+}
+
+.auth-input {
+  padding: 14px;
+
+  border: 1px solid var(--border);
+
+  border-radius: 10px;
+}
+
+.auth-input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.auth-button {
+  background: var(--primary);
+
+  color: white;
+
+  padding: 14px;
+
+  border-radius: 10px;
+
+  transition: 0.2s;
+}
+
+.auth-button:hover {
+  opacity: 0.9;
+}
+
+.auth-error {
+  color: var(--danger);
+
+  margin-top: 16px;
+
+  text-align: center;
+}
+
+.auth-link {
+  margin-top: 20px;
+
+  text-align: center;
+}
+
+.tasks-page {
+  max-width: 900px;
+
+  margin: auto;
+
+  padding: 20px;
+}
+
+.tasks-header {
+  background: white;
+
+  padding: 20px;
+
+  border-radius: var(--radius);
+
+  box-shadow: var(--shadow);
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+
+  margin-bottom: 24px;
+}
+
+.tasks-title {
+  color: var(--primary);
+}
+
+.user-email {
+  color: var(--text-secondary);
+}
+
+.logout-button {
+  background: var(--danger);
+
+  color: white;
+
+  padding: 12px;
+
+  border-radius: 10px;
+}
+
+.email-button {
+  background: var(--primary);
+
+  color: white;
+
+  padding: 12px;
+
+  border-radius: 10px;
+
+  transition: 0.2s;
+}
+
+.email-button:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.email-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.task-form {
+  background: white;
+
+  padding: 20px;
+
+  border-radius: var(--radius);
+
+  box-shadow: var(--shadow);
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+
+  margin-bottom: 24px;
+}
+
+.task-input {
+  padding: 12px;
+
+  border: 1px solid var(--border);
+
+  border-radius: 10px;
+}
+
+.add-task-button {
+  background: var(--secondary);
+
+  color: white;
+
+  padding: 12px;
+
+  border-radius: 10px;
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px;
+}
+
+.task-card {
+  background: white;
+
+  padding: 20px;
+
+  border-radius: var(--radius);
+
+  box-shadow: var(--shadow);
+}
+
+.task-completed {
+  border-left: 6px solid var(--success);
+}
+
+.task-pending {
+  border-left: 6px solid var(--primary);
+}
+
+.task-title {
+  margin-bottom: 8px;
+}
+
+.task-description {
+  color: var(--text-secondary);
+
+  margin-bottom: 16px;
+}
+
+.task-actions {
+  display: flex;
+
+  gap: 10px;
+}
+
+.complete-button {
+  background: var(--success);
+
+  color: white;
+
+  padding: 10px 14px;
+
+  border-radius: 8px;
+}
+
+.delete-button {
+  background: var(--danger);
+
+  color: white;
+
+  padding: 10px 14px;
+
+  border-radius: 8px;
+}
+
+@media (min-width: 768px) {
+  .tasks-header {
+    flex-direction: row;
+
+    justify-content: space-between;
+
+    align-items: center;
+  }
+
+  .task-form {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr auto;
+
+    align-items: center;
+  }
+}

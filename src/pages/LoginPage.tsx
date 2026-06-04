@@ -76,47 +76,51 @@ export default function LoginPage() {
   };
 
   return (
-    <div>
-      <h1>Iniciar Sesión</h1>
+    <div className="auth-page">
+        <div className="auth-card">
+            <h1 className="auth-title">Iniciar Sesión</h1>
 
-      <form onSubmit={handleSubmit}>
-        <input
-          type="email"
-          placeholder="Correo"
-          value={email}
-          onChange={(e) =>
-            setEmail(e.target.value)
-          }
-        />
+            <form  className="auth-form" onSubmit={handleSubmit}>
+                <input
+                className="auth-input"
+                type="email"
+                placeholder="Correo"
+                value={email}
+                onChange={(e) =>
+                    setEmail(e.target.value)
+                }
+                />
 
-        <input
-          type="password"
-          placeholder="Contraseña"
-          value={password}
-          onChange={(e) =>
-            setPassword(e.target.value)
-          }
-        />
+                <input
+                className="auth-input"
+                type="password"
+                placeholder="Contraseña"
+                value={password}
+                onChange={(e) =>
+                    setPassword(e.target.value)
+                }
+                />
 
-        <button
-          type="submit"
-          disabled={loading}
-        >
-          {loading
-            ? "Ingresando..."
-            : "Ingresar"}
-        </button>
-      </form>
+                <button
+                className="auth-button"
+                type="submit"
+                disabled={loading}
+                >
+                {loading
+                    ? "Ingresando..."
+                    : "Ingresar"}
+                </button>
+            </form>
 
-      {error && <p>{error}</p>}
+            {error && <p  className="auth-error">{error}</p>}
 
-        <p>
-            No tienes cuenta?{" "}
-            <Link to="/register">
-            Regístrate
-            </Link>
-        </p>        
-
+                <p className="auth-link">
+                    No tienes cuenta?{" "}
+                    <Link to="/register">
+                    Regístrate
+                    </Link>
+                </p>        
+        </div>
     </div>
   );
 }

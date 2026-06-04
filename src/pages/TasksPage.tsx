@@ -21,8 +21,8 @@ export default function TasksPage() {
   const { sendEmailSummary, isSending } = useEmail();
 
   return (
-    <div>
-      <header>
+    <div className="tasks-page">
+      <header className="tasks-header">
         <h1>
           Mis tareas
         </h1>
