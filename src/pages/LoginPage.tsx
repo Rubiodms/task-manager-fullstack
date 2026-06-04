@@ -1,9 +1,12 @@
 import { useState } from "react";
 import { FirebaseError } from "firebase/app";
 import { useAuth } from "../hooks/useAuth";
+import { Link, useNavigate } from "react-router-dom";
 
 export default function LoginPage() {
   const { login } = useAuth();
+
+  const navigate = useNavigate();
 
   const [email, setEmail] =
     useState("");
@@ -56,6 +59,7 @@ export default function LoginPage() {
       setLoading(true);
 
       await login(email, password);
+      navigate("/tasks");
     } catch (error) {
       if (error instanceof FirebaseError) {
         setError(
@@ -105,6 +109,14 @@ export default function LoginPage() {
       </form>
 
       {error && <p>{error}</p>}
+
+        <p>
+            No tienes cuenta?{" "}
+            <Link to="/register">
+            Regístrate
+            </Link>
+        </p>        
+
     </div>
   );
 }
