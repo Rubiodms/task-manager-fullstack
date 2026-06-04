@@ -50,7 +50,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const sendEmailCommand = new SendEmailCommand({
       Source: 'dvdsntgrubio@gmail.com', // Remitente verificado en AWS
       Destination: {
-        ToAddresses: [email], // Destinatario (el correo del empleado logueado)
+        ToAddresses: ['dvdsntgrubio@gmail.com'], // Destinatario (el correo del empleado logueado)
       },
       Message: {
         Subject: {
