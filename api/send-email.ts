@@ -48,7 +48,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     // 6. Configurar los parámetros obligatorios para AWS SES
     const sendEmailCommand = new SendEmailCommand({
-      Source: process.env.AWS_EMAIL_FROM, // Remitente verificado en AWS
+      Source: 'dvdsntgrubio@gmail.com', // Remitente verificado en AWS
       Destination: {
         ToAddresses: [email], // Destinatario (el correo del empleado logueado)
       },
