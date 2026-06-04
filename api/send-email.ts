@@ -3,7 +3,7 @@ import { SESClient, SendEmailCommand } from '@aws-sdk/client-ses';
 
 // 1. Inicializar el cliente de AWS SES con tus variables seguras del entorno
 const sesClient = new SESClient({
-  region: process.env.AWS_REGION_CUSTOM || 'us-east-1',
+  region: process.env.AWS_REGION_CUSTOM || 'us-east-2',
   credentials: {
     accessKeyId: process.env.AWS_ACCESS_KEY_ID_CUSTOM || '',
     secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY_CUSTOM || '',
